@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Upload & Preview</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        #preview {
+            width: 250px;
+            height: 250px;
+            margin-top: 20px;
+            border: 2px solid #444;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Image Upload & Preview</h2>
+
+<input type="file" id="imgUpload" accept="image/*">
+<br><br>
+
+<img id="preview" src="" alt="Image Preview">
+
+<script>
+    document.getElementById("imgUpload").addEventListener("change", function(event){
+        let reader = new FileReader();
+
+        reader.onload = function(){
+            document.getElementById("preview").src = reader.result;
+        }
+
+        reader.readAsDataURL(event.target.files[0]);
+    });
+</script>
+
+</body>
+</html>
